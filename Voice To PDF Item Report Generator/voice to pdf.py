@@ -15,14 +15,14 @@ items = []
 # Then we pass it Google's speech recognizer which converts it into text.
 
 def listen():
-        with sr.Microphone() as source:
-            print("Speak (say 'exit' to finish)")
-            audio = r.listen(source)
+    with sr.Microphone() as source:
+        print("Speak (say 'exit' to finish)")
+        audio = r.listen(source)
 
-        try:
-            return r.recognize_google(audio).strip()
-        except:
-            return ""
+    try:
+        return r.recognize_google(audio).strip()
+    except:
+        return ""
 
  # Keep listening until user says Exit
 while True:
@@ -55,10 +55,10 @@ while True:
     c = canvas.Canvas("Item_Report.pdf")
     c.setFont("Helvetica-Bold", 16)
     c.drawString(200 , 800, "Item-Report")
-    c.setFont("Helvatica-Bold", 12)
+    c.setFont("Helvetica-Bold", 12)
     y = 770
     for i, (name, price) in enumerate(items,1):
         c.drawString(50, y, f"{i}.  {name}  ------------  Rs {price}")
         y -= 20
-        c.save()
-        print("Report PDF Saves: Item_Report.pdf")
+    c.save()
+    print("Report PDF Saves: Item_Report.pdf")
