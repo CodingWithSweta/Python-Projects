@@ -33,3 +33,10 @@ def login(user: schemas.UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Invalid email or password")
 
     
+
+
+
+
+
+
+    
